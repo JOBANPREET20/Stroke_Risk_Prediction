@@ -1,6 +1,5 @@
 """Interactive Streamlit front-end for the trained model (all settings come from config.yaml)."""
 import json
-import threading
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -11,7 +10,7 @@ from streamlit_option_menu import option_menu
 
 from src.config import load_config
 from src.data import load_dataset
-from src.explain import build_explainer, explain
+from src.explain import PLOT_LOCK, build_explainer, explain
 from src.predict import DEFAULT_BUNDLE, load_bundle, predict
 
 ROOT = Path(__file__).resolve().parent
@@ -29,7 +28,6 @@ def get_bundle():
 
 CFG = get_bundle().get("config") or load_config()  # the bundle carries the config it was trained with
 THEME = CFG["theme"]
-PLOT_LOCK = threading.Lock()  # pyplot's current-figure state is shared across sessions
 CLASSIFICATION = CFG["task"] == "classification"
 
 st.set_page_config(page_title=CFG["title"], page_icon=CFG["icon"], layout="wide", initial_sidebar_state="expanded")

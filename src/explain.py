@@ -1,9 +1,13 @@
 """Model-agnostic SHAP explanations computed in the original (human-readable) feature space."""
+import threading
+
 import numpy as np
 import pandas as pd
 import shap
 
 from .config import feature_labels, feature_names
+
+PLOT_LOCK = threading.Lock()  # module-level so every Streamlit session/rerun shares it (pyplot state is global)
 
 
 class RawFeatureCodec:
