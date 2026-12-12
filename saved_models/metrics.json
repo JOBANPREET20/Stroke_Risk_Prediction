@@ -1,0 +1,23 @@
+{
+  "metrics": {
+    "Accuracy": 0.7456,
+    "Precision": 0.1379,
+    "Recall": 0.8,
+    "F1 Score": 0.2353,
+    "ROC AUC": 0.8437
+  },
+  "feature_importance": {
+    "age": 0.32554,
+    "work_type": 0.00742,
+    "avg_glucose_level": 0.00519,
+    "smoking_status": 0.00244,
+    "heart_disease": 0.00174,
+    "hypertension": 0.00155,
+    "bmi": 0.00025,
+    "Residence_type": -9e-05,
+    "gender": -0.00032,
+    "ever_married": -0.00048
+  },
+  "train_size": 4088,
+  "test_size": 1022
+}
