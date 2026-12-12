@@ -143,7 +143,8 @@ def choose_threshold(y, proba, strategy="youden"):
     if strategy == "f1":
         prec, rec, thr = precision_recall_curve(y, proba)
         f1 = np.divide(2 * prec * rec, prec + rec, out=np.zeros_like(prec), where=(prec + rec) > 0)
-        return float(np.clip(thr[np.argmax(f1[:-1])], 0.01, 0.99))
+        f1 = np.where((thr >= 0.01) & (thr <= 0.99), f1[:-1], -1.0)
+        return float(np.clip(thr[np.argmax(f1)], 0.01, 0.99))
     fpr, tpr, thr = roc_curve(y, proba)
     best = np.argmax(tpr - fpr)
     return float(np.clip(thr[best], 0.01, 0.99))
