@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below, and cite the dataset in `references`.
+title: 'Stroke Risk Prediction: a reproducible machine-learning study'
+authors:
+- family-names: Gill
+  given-names: Jobanpreet
+type: software
+license: Apache-2.0
+repository-code: https://github.com/JOBANPREET20/Stroke_Risk_Prediction
+keywords:
+- machine learning
+- explainable AI
+- SHAP
+- XGBoost
+- LightGBM
+- CatBoost
+- Optuna
+- clinical risk prediction (cerebrovascular disease)
+references:
+- type: dataset
+  title: Stroke Prediction Dataset
+  year: 2021
+  authors:
+  - name: fedesoriano
+  url: https://www.kaggle.com/datasets/fedesoriano/stroke-prediction-dataset
