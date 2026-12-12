@@ -186,6 +186,9 @@ def run(cfg, out_dir: Path):
          "features": [f["name"] for f in cfg["features"]], "background": background, "config": cfg},
         staged, compress=3,
     )
+    umask = os.umask(0)
+    os.umask(umask)
+    os.chmod(staged, 0o666 & ~umask)  # mkstemp is owner-only; publish with normal file permissions
     os.replace(staged, models_dir / "model_bundle.joblib")  # atomic: never a partial bundle
     with open(reports / "best_params.json", "w", encoding="utf-8") as f:
         json.dump(best_params, f, indent=2, default=str)
