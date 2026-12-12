@@ -14,6 +14,7 @@ from sklearn.metrics import (
     mean_absolute_error,
     mean_absolute_percentage_error,
     mean_squared_error,
+    precision_recall_curve,
     r2_score,
     roc_auc_score,
     roc_curve,
@@ -140,8 +141,9 @@ def corrected_resampled_ttest(scores_a, scores_b, n_train, n_test):
 def choose_threshold(y, proba, strategy="youden"):
     """Decision threshold chosen on out-of-fold training predictions (never on the test set)."""
     if strategy == "f1":
-        grid = np.linspace(0.05, 0.95, 181)
-        return float(grid[np.argmax([f1_score(y, (proba >= t).astype(int), zero_division=0) for t in grid])])
+        prec, rec, thr = precision_recall_curve(y, proba)
+        f1 = np.divide(2 * prec * rec, prec + rec, out=np.zeros_like(prec), where=(prec + rec) > 0)
+        return float(np.clip(thr[np.argmax(f1[:-1])], 0.01, 0.99))
     fpr, tpr, thr = roc_curve(y, proba)
     best = np.argmax(tpr - fpr)
     return float(np.clip(thr[best], 0.01, 0.99))
