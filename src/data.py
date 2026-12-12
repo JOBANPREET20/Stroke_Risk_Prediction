@@ -10,7 +10,7 @@ def load_dataset(cfg):
     if cfg["target"].get("mapping"):
         df[target] = df[target].map(cfg["target"]["mapping"])
     df = df.dropna(subset=[target])
-    df = df.drop_duplicates(subset=feature_names(cfg) + [target]).reset_index(drop=True)
+    df = df.drop_duplicates().reset_index(drop=True)  # exact duplicate records (all CSV columns)
     if is_classification(cfg):
         df[target] = df[target].astype(int)
     return df

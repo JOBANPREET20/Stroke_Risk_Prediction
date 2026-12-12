@@ -18,7 +18,7 @@ def test_target_is_valid(cfg):
 
 def test_no_duplicate_records(cfg):
     df = load_dataset(cfg)
-    assert not df[feature_names(cfg) + [cfg["target"]["name"]]].duplicated().any()
+    assert not df.duplicated().any()
 
 
 def test_no_target_leakage(cfg):
