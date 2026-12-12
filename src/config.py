@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def load_config(path=None):
     path = Path(path or os.environ.get("PROJECT_CONFIG", ROOT / "config.yaml"))
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
     cfg["_root"] = str(ROOT)
     return cfg

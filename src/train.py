@@ -183,7 +183,7 @@ def run(cfg, out_dir: Path):
          "features": [f["name"] for f in cfg["features"]], "background": background, "config": cfg},
         models_dir / "model_bundle.joblib", compress=3,
     )
-    with open(reports / "best_params.json", "w") as f:
+    with open(reports / "best_params.json", "w", encoding="utf-8") as f:
         json.dump(best_params, f, indent=2, default=str)
 
     import catboost, lightgbm, optuna, shap, xgboost  # noqa: E401
@@ -209,7 +209,7 @@ def run(cfg, out_dir: Path):
             "shap": shap.__version__,
         },
     }
-    with open(reports / "metrics.json", "w") as f:
+    with open(reports / "metrics.json", "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
     write_results_markdown(cfg, summary, cv_summary, test_df, sig_df, reports / "results.md")
     print(f"[done] {summary['runtime_minutes']} min — final test {primary}={final_metrics[primary]['value']:.4f}")
@@ -244,7 +244,7 @@ def write_results_markdown(cfg, summary, cv_summary, test_df, sig_df, path):
                   "| Comparison | t | p-value |", "|---|---|---|"]
         for r in sig_df.itertuples():
             lines.append(f"| {DISPLAY_NAMES[summary['best_model']]} vs {DISPLAY_NAMES[r.model]} | {r.t_statistic:.2f} | {'<0.0001' if r.p_value < 1e-4 else f'{r.p_value:.4f}'} |")
-    Path(path).write_text("\n".join(lines) + "\n")
+    Path(path).write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def main(argv=None):

@@ -80,7 +80,7 @@ def _build_explainer(mtime):
 
 def get_metrics():  # uncached: must match the (mtime-reloaded) bundle after retraining
     path = ROOT / "reports" / "metrics.json"
-    return json.loads(path.read_text()) if path.exists() else {}
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
 def get_dataset():  # uncached: cheap, and must follow the reloaded bundle's config
@@ -191,7 +191,7 @@ def comparison_page():
         )
     results = ROOT / "reports" / "results.md"
     if results.exists():
-        st.markdown(results.read_text().split("\n", 2)[2])
+        st.markdown(results.read_text(encoding="utf-8").split("\n", 2)[2])
     subheader("Figures")
     figure("cv_model_comparison.png")
     names = (["roc_curves.png", "pr_curves.png", "calibration.png", "confusion_matrix.png", "decision_curve.png"]
@@ -240,7 +240,7 @@ def data_page():
 def model_card_page():
     header("📄 Model Card")
     card = ROOT / "docs" / "MODEL_CARD.md"
-    st.markdown(card.read_text() if card.exists() else "Model card not found.")
+    st.markdown(card.read_text(encoding="utf-8") if card.exists() else "Model card not found.")
 
 
 PAGES = {
