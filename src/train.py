@@ -157,6 +157,8 @@ def run(cfg, out_dir: Path):
                         [cfg["target"]["negative_label"], cfg["target"]["positive_label"]], figs / "confusion_matrix.png")
         if cfg["evaluation"].get("decision_curve"):
             plots.decision_curve_plot(decision_curve(y_test.values, final_scores), figs / "decision_curve.png")
+        else:
+            (figs / "decision_curve.png").unlink(missing_ok=True)
     else:
         plots.predicted_vs_actual(y_test.values, final_scores, cfg["target"]["label"], figs / "predicted_vs_actual.png")
         plots.residuals(y_test.values, final_scores, figs / "residuals.png")
