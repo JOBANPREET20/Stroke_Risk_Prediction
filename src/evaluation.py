@@ -141,10 +141,9 @@ def corrected_resampled_ttest(scores_a, scores_b, n_train, n_test):
 def choose_threshold(y, proba, strategy="youden"):
     """Decision threshold chosen on out-of-fold training predictions (never on the test set)."""
     if strategy == "f1":
-        prec, rec, thr = precision_recall_curve(y, proba)
-        f1 = np.divide(2 * prec * rec, prec + rec, out=np.zeros_like(prec), where=(prec + rec) > 0)
-        f1 = np.where((thr >= 0.01) & (thr <= 0.99), f1[:-1], -1.0)
-        return float(np.clip(thr[np.argmax(f1)], 0.01, 0.99))
+        cutoffs = np.unique(np.clip(precision_recall_curve(y, proba)[2], 0.01, 0.99))
+        f1 = [f1_score(y, (proba >= t).astype(int), zero_division=0) for t in cutoffs]
+        return float(cutoffs[np.argmax(f1)])
     fpr, tpr, thr = roc_curve(y, proba)
     best = np.argmax(tpr - fpr)
     return float(np.clip(thr[best], 0.01, 0.99))
