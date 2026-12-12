@@ -7,6 +7,7 @@ Usage:
 """
 import argparse
 import json
+import os
 import platform
 import random
 import tempfile
@@ -181,8 +182,9 @@ def run(cfg, out_dir: Path):
     joblib.dump(
         {"model": final_model, "task": task, "threshold": threshold, "best_model": best,
          "features": [f["name"] for f in cfg["features"]], "background": background, "config": cfg},
-        models_dir / "model_bundle.joblib", compress=3,
+        models_dir / "model_bundle.joblib.tmp", compress=3,
     )
+    os.replace(models_dir / "model_bundle.joblib.tmp", models_dir / "model_bundle.joblib")  # atomic: never a partial bundle
     with open(reports / "best_params.json", "w", encoding="utf-8") as f:
         json.dump(best_params, f, indent=2, default=str)
 
