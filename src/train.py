@@ -179,12 +179,14 @@ def run(cfg, out_dir: Path):
     print(f"[shap] {time.time() - start:.1f}s")
 
     # 7. Persist model bundle and metadata
+    fd, staged = tempfile.mkstemp(dir=models_dir, suffix=".joblib.tmp")  # unique per run
+    os.close(fd)
     joblib.dump(
         {"model": final_model, "task": task, "threshold": threshold, "best_model": best,
          "features": [f["name"] for f in cfg["features"]], "background": background, "config": cfg},
-        models_dir / "model_bundle.joblib.tmp", compress=3,
+        staged, compress=3,
     )
-    os.replace(models_dir / "model_bundle.joblib.tmp", models_dir / "model_bundle.joblib")  # atomic: never a partial bundle
+    os.replace(staged, models_dir / "model_bundle.joblib")  # atomic: never a partial bundle
     with open(reports / "best_params.json", "w", encoding="utf-8") as f:
         json.dump(best_params, f, indent=2, default=str)
 
