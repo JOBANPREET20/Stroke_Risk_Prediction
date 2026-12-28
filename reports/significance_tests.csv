@@ -1,0 +1,7 @@
+model,comparison,t_statistic,p_value
+dummy,lightgbm vs dummy,38.509108731408126,2.716110986925257e-06
+logistic_regression,lightgbm vs logistic_regression,1.2897646653056034,0.26665101709721933
+random_forest,lightgbm vs random_forest,1.0765428801979848,0.3422830409137545
+xgboost,lightgbm vs xgboost,0.7265571955730336,0.5077347337983523
+catboost,lightgbm vs catboost,2.006796219038963,0.1152192802163752
+stacking,lightgbm vs stacking,0.37009923038621656,0.7300717577105171

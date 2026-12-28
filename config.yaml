@@ -1,0 +1,155 @@
+# Experiment configuration for Stroke Risk Prediction.
+# Edit and re-run `make train` to reproduce or extend the study.
+title: Stroke Risk Prediction
+repo: Stroke_Risk_Prediction
+icon: 🧠
+tagline: Predict the risk of stroke from demographic, health and lifestyle information.
+theme:
+  primary: '#d63031'
+  secondary: '#ff7675'
+  menu_icon: activity
+task: classification
+seed: 42
+data:
+  path: dataset/stroke_data.csv
+  name: Stroke Prediction Dataset (fedesoriano, Kaggle)
+  url: https://www.kaggle.com/datasets/fedesoriano/stroke-prediction-dataset
+  domain: clinical risk prediction (cerebrovascular disease)
+  population: adult and paediatric patients from an undisclosed source
+target:
+  name: stroke
+  label: stroke
+  positive_label: Stroke
+  negative_label: No stroke
+imbalanced: true
+models:
+- dummy
+- logistic_regression
+- random_forest
+- xgboost
+- lightgbm
+- catboost
+- stacking
+tuning:
+  n_trials: 15
+  cv_folds: 3
+  timeout_per_model: 900
+evaluation:
+  test_size: 0.2
+  cv_folds: 5
+  cv_repeats: 1
+  primary_metric: roc_auc
+  report_metrics:
+  - roc_auc
+  - pr_auc
+  - brier
+  - balanced_accuracy
+  - sensitivity
+  - specificity
+  - f1
+  n_bootstrap: 1000
+  threshold_strategy: youden
+  decision_curve: true
+explain:
+  n_background: 50
+  n_explain: 150
+fast:
+  models:
+  - dummy
+  - logistic_regression
+  - lightgbm
+  n_trials: 2
+  max_rows: 600
+features:
+- name: gender
+  label: Gender
+  options:
+  - Male
+  - Female
+  - Other
+  index: 1
+  dtype: categorical
+  widget: select
+- name: age
+  label: Age
+  min: 0.0
+  max: 82.0
+  value: 45.0
+  step: 1.0
+  format: '%.0f'
+  dtype: numeric
+  widget: number
+- name: hypertension
+  label: Hypertension
+  options:
+    'No': 0
+    'Yes': 1
+  dtype: numeric
+  widget: select
+- name: heart_disease
+  label: Heart Disease
+  options:
+    'No': 0
+    'Yes': 1
+  dtype: numeric
+  widget: select
+- name: ever_married
+  label: Ever Married
+  options:
+  - 'Yes'
+  - 'No'
+  index: 0
+  dtype: categorical
+  widget: select
+- name: work_type
+  label: Work Type
+  options:
+  - Private
+  - Self-employed
+  - Govt_job
+  - children
+  - Never_worked
+  index: 0
+  dtype: categorical
+  widget: select
+- name: Residence_type
+  label: Residence Type
+  options:
+  - Urban
+  - Rural
+  index: 0
+  dtype: categorical
+  widget: select
+- name: avg_glucose_level
+  label: Average Glucose Level (mg/dL)
+  min: 55.1
+  max: 271.8
+  value: 91.9
+  step: 0.1
+  format: '%.1f'
+  dtype: numeric
+  widget: number
+- name: bmi
+  label: Body Mass Index (BMI)
+  min: 10.3
+  max: 97.6
+  value: 28.1
+  step: 0.1
+  format: '%.1f'
+  dtype: numeric
+  widget: number
+- name: smoking_status
+  label: Smoking Status
+  options:
+  - formerly smoked
+  - never smoked
+  - smokes
+  - Unknown
+  index: 1
+  dtype: categorical
+  widget: select
+app:
+  positive_text: HIGH risk of stroke ⚠️
+  negative_text: LOW risk of stroke ✅
+  positive_is_good: false
+  proba_label: Stroke risk score
