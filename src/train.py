@@ -188,7 +188,7 @@ def run(cfg, out_dir: Path):
     )
     umask = os.umask(0)
     os.umask(umask)
-    os.chmod(staged, 0o666 & ~umask)  # mkstemp is owner-only; publish with normal file permissions
+    os.chmod(staged, 0o666 & ~umask & ~0o022)  # never group/other-writable: the app deserializes this bundle
     os.replace(staged, models_dir / "model_bundle.joblib")  # atomic: never a partial bundle
     with open(reports / "best_params.json", "w", encoding="utf-8") as f:
         json.dump(best_params, f, indent=2, default=str)
